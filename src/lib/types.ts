@@ -22,4 +22,5 @@ export interface Role {
   bg: string;
   text: string;
   light: string;
+  hex: string;
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -31,7 +32,10 @@ export default function TherapistDashboard() {
 
   const AiModeContent = () => (
     <>
-      <div className={`rounded-xl p-6 text-white shadow-lg relative overflow-hidden transition-all duration-500 ${currentRole.bg.replace('500', '600')}`}>
+      <div 
+        className={`rounded-xl p-6 text-white shadow-lg relative overflow-hidden transition-all duration-500`}
+        style={{ backgroundColor: currentRole.hex }}
+      >
         <div className="absolute right-0 top-0 opacity-10 transform translate-x-10 -translate-y-10">
           <BrainCircuit size={150} />
         </div>
@@ -60,7 +64,10 @@ export default function TherapistDashboard() {
             <FileText size={18} className={currentRole.text} />
             AI 生成菜單
           </h3>
-          <Button className={`text-sm font-bold shadow-sm hover:opacity-90 ${currentRole.bg}`}>
+          <Button 
+            className={`text-sm font-bold shadow-sm hover:opacity-90`}
+            style={{ backgroundColor: currentRole.hex, color: 'white' }}
+          >
             <Send size={14} /> 以 {currentRole.name} 身分發送
           </Button>
         </div>
@@ -96,12 +103,15 @@ export default function TherapistDashboard() {
 
   const ManualModeContent = () => (
     <div className="animate-fade-in">
-       <div className="bg-slate-800 rounded-xl p-6 text-white shadow-lg mb-6 relative overflow-hidden">
+       <div 
+        className="rounded-xl p-6 text-white shadow-lg mb-6 relative overflow-hidden"
+        style={{ backgroundColor: currentRole.hex }}
+      >
           <div className="absolute right-0 top-0 opacity-10"><PenTool size={150} /></div>
           <div className="relative z-10 flex items-center gap-4">
             <div className="w-12 h-12 rounded-full flex items-center justify-center bg-white/20"><UserCog size={24} /></div>
             <div>
-               <div className="font-bold text-sm text-slate-400 uppercase tracking-widest">專家自定義模式</div>
+               <div className="font-bold text-sm text-white/80 uppercase tracking-widest">專家自定義模式</div>
                <h2 className="text-xl font-bold">您正在使用 {currentRole.name} 專業權限</h2>
             </div>
           </div>
@@ -109,11 +119,14 @@ export default function TherapistDashboard() {
        <Card className="min-h-[300px]">
           <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-xl">
             <h3 className="font-bold text-slate-700 flex items-center gap-2"><PenTool size={18} className="text-slate-500" />手寫處方 / 醫囑</h3>
-             <Button className={`text-sm font-bold shadow-sm hover:opacity-90 ${currentRole.bg}`}><Send size={14} />發送專家建議</Button>
+             <Button 
+              className={`text-sm font-bold shadow-sm hover:opacity-90`}
+              style={{ backgroundColor: currentRole.hex, color: 'white' }}
+             ><Send size={14} />發送專家建議</Button>
           </div>
           <div className="p-6">
             <label className="block text-sm font-bold text-slate-700 mb-2">{currentRole.name} 建議內容</label>
-            <Textarea value={manualNote} onChange={(e) => setManualNote(e.target.value)} className="w-full h-40 p-4 bg-slate-50/50 text-slate-800 leading-relaxed" placeholder="請輸入您的專業建議..." />
+            <Textarea value={manualNote} onChange={(e) => setManualNote(e.target.value)} className="w-full h-40 p-4 bg-slate-50/50 text-slate-800 leading-relaxed border-slate-300 focus:ring-2 focus:ring-blue-500" placeholder="請輸入您的專業建議..." />
             <div className="mt-4 flex items-center gap-2 text-xs text-slate-500 bg-slate-100 p-3 rounded-lg"><AlertTriangle size={14} />即便在手動模式下，系統仍會於背景檢查禁忌症風險 (Silent Guard)。</div>
           </div>
        </Card>
@@ -176,7 +189,12 @@ export default function TherapistDashboard() {
                   );
                 })}
              </div>
-             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs ${currentRole.bg}`}><RoleIcon size={16} /></div>
+             <div 
+                className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs`}
+                style={{ backgroundColor: currentRole.hex }}
+            >
+                <RoleIcon size={16} />
+            </div>
           </div>
         </div>
 
@@ -187,10 +205,16 @@ export default function TherapistDashboard() {
                 <div><h2 className="text-2xl font-bold text-slate-800">今日訓練處方</h2><p className="text-slate-500 text-sm">請檢視或編輯發送給病患的內容</p></div>
                 <div className="flex items-center gap-3 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
                    <span className={`text-xs font-bold ${isAiMode ? 'text-slate-400' : 'text-slate-800'}`}>專家手動</span>
-                   <button onClick={() => setIsAiMode(!isAiMode)} className={`w-12 h-6 rounded-full p-1 transition-colors duration-300 ${isAiMode ? currentRole.bg : 'bg-slate-300'}`}>
+                   <button onClick={() => setIsAiMode(!isAiMode)} 
+                    className={`w-12 h-6 rounded-full p-1 transition-colors duration-300`}
+                    style={{ backgroundColor: isAiMode ? currentRole.hex : '#d1d5db' }}
+                    >
                      <div className={`w-4 h-4 bg-white rounded-full shadow-md transform transition-transform duration-300 ${isAiMode ? 'translate-x-6' : 'translate-x-0'}`}></div>
                    </button>
-                   <span className={`text-xs font-bold flex items-center gap-1 ${isAiMode ? currentRole.text : 'text-slate-400'}`}><BrainCircuit size={14} />AI 副駕駛</span>
+                   <span 
+                    className={`text-xs font-bold flex items-center gap-1`}
+                    style={{ color: isAiMode ? currentRole.hex : '#6b7280' }}
+                    ><BrainCircuit size={14} />AI 副駕駛</span>
                 </div>
               </div>
               {isAiMode ? <AiModeContent /> : <ManualModeContent />}
@@ -206,8 +230,8 @@ export default function TherapistDashboard() {
                 <div className="space-y-2"><div className="flex items-start gap-2 text-xs text-slate-600 p-2 bg-red-50/50 rounded border border-red-100"><AlertTriangle size={14} className="text-red-500 mt-0.5 shrink-0" /><p>注意：患者有<strong>{patient.risk}</strong>病史，請避免膝關節過度負重與大角度彎曲。</p></div></div>
               </Card>
 
-              <Card className={`p-5 border-l-4 ${currentRole.text.replace('text', 'border-l')}`}>
-                <h3 className="font-bold text-slate-700 text-sm mb-4 flex items-center gap-2"><Send size={16} className={currentRole.text} />數位交接 ({currentRole.name})</h3>
+              <Card className={`p-5 border-l-4`} style={{ borderLeftColor: currentRole.hex }}>
+                <h3 className="font-bold text-slate-700 text-sm mb-4 flex items-center gap-2"><Send size={16} style={{color: currentRole.hex}} />數位交接 ({currentRole.name})</h3>
                 <div className="space-y-3">
                    <div className="flex items-center gap-2 mb-4 p-2 bg-slate-50/50 rounded border border-slate-100">
                       <div className={`w-2 h-2 rounded-full ${isAiMode ? 'bg-green-500' : 'bg-slate-500'}`}></div>
@@ -218,7 +242,10 @@ export default function TherapistDashboard() {
                     <div className="flex items-center gap-2 mt-1"><Input type="text" value="膝彎曲 < 90度" className="flex-1 text-sm bg-slate-50/50" readOnly /><Lock size={14} className="text-slate-400" /></div>
                   </div>
                   <div><label className="text-xs font-bold text-slate-500 uppercase">目標心率</label><Input type="text" defaultValue="Max 130 bpm" className="w-full text-sm mt-1" /></div>
-                  <Button className={`w-full mt-2 text-sm font-bold hover:opacity-90 ${currentRole.bg}`}>更新安全參數</Button>
+                  <Button 
+                    className={`w-full mt-2 text-sm font-bold hover:opacity-90`}
+                    style={{ backgroundColor: currentRole.hex, color: 'white' }}
+                  >更新安全參數</Button>
                 </div>
               </Card>
             </div>

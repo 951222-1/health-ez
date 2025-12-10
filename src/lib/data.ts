@@ -38,7 +38,34 @@ export const PATIENTS: Patient[] = [
 ];
 
 export const ROLES: { [key: string]: Role } = {
-  doctor: { id: 'doctor', name: '復健醫師', icon: Stethoscope, color: 'violet', bg: 'bg-violet-600', text: 'text-violet-600', light: 'bg-violet-50' },
-  pt: { id: 'pt', name: '物理治療師', icon: Activity, color: 'blue', bg: 'bg-blue-600', text: 'text-blue-600', light: 'bg-blue-50' },
-  coach: { id: 'coach', name: '運動教練', icon: Dumbbell, color: 'orange', bg: 'bg-orange-500', text: 'text-orange-500', light: 'bg-orange-50' }
+  doctor: { 
+    id: 'doctor', 
+    name: '復健醫師', 
+    icon: Stethoscope, 
+    color: 'violet', 
+    bg: 'bg-violet-600', 
+    text: 'text-violet-600', 
+    light: 'bg-violet-50',
+    hex: '#7c3aed'
+  },
+  pt: { 
+    id: 'pt', 
+    name: '物理治療師', 
+    icon: Activity, 
+    color: 'blue', 
+    bg: 'bg-blue-600', 
+    text: 'text-blue-600', 
+    light: 'bg-blue-50',
+    hex: '#2563eb'
+  },
+  coach: { 
+    id: 'coach', 
+    name: '運動教練', 
+    icon: Dumbbell, 
+    color: 'orange', 
+    bg: 'bg-orange-500', 
+    text: 'text-orange-500', 
+    light: 'bg-orange-50',
+    hex: '#ea580c'
+  }
 };

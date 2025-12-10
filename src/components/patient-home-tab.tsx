@@ -3,11 +3,10 @@
 
 import React from 'react';
 import { User, CheckCircle, Activity, Send } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { RecoveryChart } from '@/components/recovery-chart';
 import { AiAdviceCard } from '@/components/ai-advice-card';
 import { Button } from './ui/button';
-import { Skeleton } from './ui/skeleton';
 
 interface PatientHomeTabProps {
     vas: number;
@@ -16,12 +15,11 @@ interface PatientHomeTabProps {
     setRpe: (value: number) => void;
     isLocked: boolean;
     submitted: boolean;
-    isGenerating: boolean;
     handleSubmit: () => void;
     setActiveTab: (tab: string) => void;
 }
 
-const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ vas, setVas, rpe, setRpe, isLocked, submitted, isGenerating, handleSubmit, setActiveTab }) => {
+const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ vas, setVas, rpe, setRpe, isLocked, submitted, handleSubmit, setActiveTab }) => {
     return (
         <div className="p-6 space-y-6 pb-24 animate-fade-in">
         <div className="bg-white p-6 shadow-sm rounded-3xl relative overflow-hidden">
@@ -112,11 +110,11 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ vas, setVas, rpe, setRp
 
                 <Button 
                     onClick={handleSubmit}
-                    disabled={isLocked || isGenerating}
+                    disabled={isLocked}
                     className="w-full py-4 h-auto rounded-xl text-lg font-bold shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2 disabled:bg-slate-300 disabled:text-slate-500 disabled:shadow-none bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:shadow-blue-200 hover:from-blue-600 hover:to-blue-500"
                 >
-                    {isLocked ? '風險鎖定中' : isGenerating ? 'AI 生成中...' : '提交並生成今日課表'}
-                    {!isLocked && !isGenerating && <Send size={20} />}
+                    {isLocked ? '風險鎖定中' : '提交並生成今日課表'}
+                    {!isLocked && <Send size={20} />}
                 </Button>
             </div>
             </div>

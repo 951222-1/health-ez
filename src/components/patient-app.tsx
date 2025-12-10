@@ -1,10 +1,10 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
 import { Home, List, MessageSquare, ShieldAlert } from 'lucide-react';
 import PatientHomeTab from './patient-home-tab';
 import PatientPlanTab from './patient-plan-tab';
-import { generatePersonalizedExercisePlan } from '@/ai/flows/generate-personalized-exercise-plan';
 
 export default function PatientApp() {
   const [activeTab, setActiveTab] = useState('home');
@@ -13,8 +13,6 @@ export default function PatientApp() {
   const [isLocked, setIsLocked] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [showRiskModal, setShowRiskModal] = useState(false);
-  const [exercisePlan, setExercisePlan] = useState("");
-  const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
     if (vas > 5) {
@@ -28,23 +26,8 @@ export default function PatientApp() {
 
   const handleSubmit = async () => {
     if (isLocked) return;
-    setIsGenerating(true);
-    try {
-        const result = await generatePersonalizedExercisePlan({
-            painLevel: vas,
-            fatigueLevel: rpe,
-            riskFactors: '骨質疏鬆', // Mock data from patient profile
-            recoveryProgress: 78, // Mock data from patient profile
-        });
-        setExercisePlan(result.exercisePlan);
-    } catch (error) {
-        console.error("Failed to generate exercise plan:", error);
-        setExercisePlan("無法生成運動計畫，請稍後再試。");
-    } finally {
-        setIsGenerating(false);
-        setSubmitted(true);
-        setTimeout(() => setActiveTab('plan'), 1000);
-    }
+    setSubmitted(true);
+    setTimeout(() => setActiveTab('plan'), 1000);
   };
 
   return (
@@ -58,12 +41,11 @@ export default function PatientApp() {
                 setRpe={setRpe}
                 isLocked={isLocked}
                 submitted={submitted}
-                isGenerating={isGenerating}
                 handleSubmit={handleSubmit}
                 setActiveTab={setActiveTab}
             />
         )}
-        {activeTab === 'plan' && <PatientPlanTab isLocked={isLocked} vas={vas} aiPlan={exercisePlan} />}
+        {activeTab === 'plan' && <PatientPlanTab isLocked={isLocked} vas={vas} aiPlan={""} />}
         {activeTab === 'profile' && (
           <div className="flex flex-col items-center justify-center h-full text-slate-400 p-6 text-center animate-fade-in">
              <MessageSquare size={48} className="mb-2 opacity-50" />
