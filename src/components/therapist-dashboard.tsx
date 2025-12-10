@@ -1,16 +1,16 @@
-
 "use client";
 
 import React, { useState } from 'react';
 import { AlertTriangle, BrainCircuit, PenTool, UserCog, FileText, Send, Lock, TrendingUp } from 'lucide-react';
 import { PATIENTS, ROLES } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
-import { RadarChart } from '@/components/radar-chart';
+import { RadarChart } from '@/components/shared-components';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useAiTherapistSuggestion } from '@/hooks/use-ai-therapist-suggestion';
 import { Skeleton } from './ui/skeleton';
+import type { Patient } from '@/lib/types';
 
 export default function TherapistDashboard() {
   const [selectedId, setSelectedId] = useState(1);
@@ -142,14 +142,14 @@ export default function TherapistDashboard() {
         </div>
         <div className="flex-1 overflow-y-auto p-3 space-y-1">
           <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-2">個案列表</div>
-          {PATIENTS.map(p => (
+          {PATIENTS.map((p: Patient) => (
             <div 
               key={p.id}
               onClick={() => setSelectedId(p.id)}
               className={`p-3 rounded-lg cursor-pointer flex items-center justify-between transition-all group ${selectedId === p.id ? 'bg-blue-50 border-l-4 border-l-blue-500' : 'hover:bg-slate-50/50 border-l-4 border-l-transparent'}`}
             >
               <div className="flex items-center gap-3">
-                <div className={`w-1 h-8 rounded-full ${p.status === 'red' ? 'bg-red-400' : 'bg-green-400'}`}></div>
+                <div className={`w-1 h-8 rounded-full ${p.status === 'red' ? 'bg-red-400' : p.status === 'green' ? 'bg-green-400' : 'bg-blue-400'}`}></div>
                 <div>
                   <div className="font-bold text-slate-700">{p.name}</div>
                   <div className="text-xs text-slate-500 truncate w-32">{p.condition}</div>

@@ -1,14 +1,16 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Home, List, MessageSquare, ShieldAlert } from 'lucide-react';
+import { Home, List, MessageSquare, ShieldAlert, BookUser } from 'lucide-react';
 import PatientHomeTab from './patient-home-tab';
 import PatientPlanTab from './patient-plan-tab';
+import PatientCoursesTab from './patient-courses-tab';
+import { PATIENTS } from '@/lib/data';
 
 export default function PatientApp() {
   const [activeTab, setActiveTab] = useState('home');
-  const [vas, setVas] = useState(2);
+  const [patient, setPatient] = useState(PATIENTS[0]);
+  const [vas, setVas] = useState(patient.lastVas);
   const [rpe, setRpe] = useState(3);
   const [isLocked, setIsLocked] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -35,6 +37,7 @@ export default function PatientApp() {
       <div className="flex-1 overflow-y-auto">
         {activeTab === 'home' && (
             <PatientHomeTab 
+                patient={patient}
                 vas={vas}
                 setVas={setVas}
                 rpe={rpe}
@@ -45,20 +48,21 @@ export default function PatientApp() {
                 setActiveTab={setActiveTab}
             />
         )}
-        {activeTab === 'plan' && <PatientPlanTab isLocked={isLocked} vas={vas} aiPlan={""} />}
+        {activeTab === 'plan' && <PatientPlanTab patient={patient} isLocked={isLocked} vas={vas} />}
+        {activeTab === 'courses' && <PatientCoursesTab />}
         {activeTab === 'profile' && (
           <div className="flex flex-col items-center justify-center h-full text-slate-400 p-6 text-center animate-fade-in">
              <MessageSquare size={48} className="mb-2 opacity-50" />
              <p>訊息中心</p>
-             <p className="text-xs mt-2">(此為原型展示，僅實作首頁與課表功能)</p>
+             <p className="text-xs mt-2">(此為原型展示，僅實作部分功能)</p>
           </div>
         )}
       </div>
 
-      <div className="h-20 bg-white border-t border-slate-200 flex items-center justify-around px-2 z-20 pb-safe-bottom">
+      <div className="h-20 bg-white border-t border-slate-200 grid grid-cols-4 items-center px-2 z-20 pb-safe-bottom">
         <button 
           onClick={() => setActiveTab('home')}
-          className={`flex flex-col items-center justify-center w-16 h-full gap-1 transition-colors ${activeTab === 'home' ? 'text-blue-600' : 'text-slate-400 hover:text-slate-600'}`}
+          className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors ${activeTab === 'home' ? 'text-primary' : 'text-slate-400 hover:text-slate-600'}`}
         >
           <Home size={24} strokeWidth={activeTab === 'home' ? 2.5 : 2} />
           <span className="text-[10px] font-bold">首頁</span>
@@ -66,17 +70,23 @@ export default function PatientApp() {
         
         <button 
           onClick={() => setActiveTab('plan')}
-          className="relative -top-6"
+          className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors ${activeTab === 'plan' ? 'text-primary' : 'text-slate-400 hover:text-slate-600'}`}
         >
-          <div className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-blue-200 transition-all transform ${activeTab === 'plan' ? 'bg-blue-600 scale-110' : 'bg-blue-500 hover:bg-blue-600'}`}>
-             <List size={24} className="text-white" />
-          </div>
-          <span className={`absolute -bottom-4 left-1/2 -translate-x-1/2 text-[10px] font-bold ${activeTab === 'plan' ? 'text-blue-600' : 'text-slate-400'}`}>課表</span>
+          <List size={24} strokeWidth={activeTab === 'plan' ? 2.5 : 2} />
+          <span className="text-[10px] font-bold">今日課表</span>
+        </button>
+        
+        <button 
+          onClick={() => setActiveTab('courses')}
+          className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors ${activeTab === 'courses' ? 'text-primary' : 'text-slate-400 hover:text-slate-600'}`}
+        >
+          <BookUser size={24} strokeWidth={activeTab === 'courses' ? 2.5 : 2} />
+          <span className="text-[10px] font-bold">我的課程</span>
         </button>
 
         <button 
           onClick={() => setActiveTab('profile')}
-          className={`flex flex-col items-center justify-center w-16 h-full gap-1 transition-colors ${activeTab === 'profile' ? 'text-blue-600' : 'text-slate-400 hover:text-slate-600'}`}
+          className={`flex flex-col items-center justify-center w-full h-full gap-1 transition-colors ${activeTab === 'profile' ? 'text-primary' : 'text-slate-400 hover:text-slate-600'}`}
         >
           <MessageSquare size={24} strokeWidth={activeTab === 'profile' ? 2.5 : 2} />
           <span className="text-[10px] font-bold">溝通</span>

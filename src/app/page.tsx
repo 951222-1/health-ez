@@ -17,7 +17,7 @@ export default function HealthEZ_Prototype() {
           onClick={() => setView('app')}
           className={cn(
             'px-4 py-1.5 rounded-full text-sm font-bold transition-all',
-            view === 'app' ? 'bg-indigo-500 text-white shadow' : 'text-slate-500 hover:bg-slate-100'
+            view === 'app' ? 'bg-primary text-primary-foreground shadow' : 'text-slate-500 hover:bg-slate-100'
           )}
         >
           病患端 App

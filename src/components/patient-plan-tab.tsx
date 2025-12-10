@@ -1,16 +1,16 @@
-
 "use client";
 
 import React from 'react';
 import { BrainCircuit, ShieldAlert, Activity, Clock, User, PlayCircle, ChevronRight, Lock } from 'lucide-react';
-import { Card } from '@/components/ui/card';
 import Image from 'next/image';
+import { Card } from '@/components/shared-components';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import type { Patient } from '@/lib/types';
 
 interface PatientPlanTabProps {
+    patient: Patient;
     isLocked: boolean;
     vas: number;
-    aiPlan: string;
 }
 
 const NormalPlanCard = ({ title, details, isRecommended, videoId }: { title: string, details: string, isRecommended: boolean, videoId: string }) => {
@@ -66,7 +66,7 @@ const HighRiskPlanCard = ({ icon: Icon, title, details }: { icon: React.ElementT
 );
 
 
-const PatientPlanTab: React.FC<PatientPlanTabProps> = ({ isLocked, vas, aiPlan }) => {
+const PatientPlanTab: React.FC<PatientPlanTabProps> = ({ patient, isLocked, vas }) => {
     return (
         <div className="p-6 space-y-6 pb-24 animate-fade-in">
         <div className={`p-4 rounded-2xl text-white shadow-lg relative overflow-hidden ${isLocked ? 'bg-red-500' : 'bg-indigo-600'}`}>
@@ -116,18 +116,6 @@ const PatientPlanTab: React.FC<PatientPlanTabProps> = ({ isLocked, vas, aiPlan }
             )}
             </div>
         </div>
-         {aiPlan && !isLocked && (
-            <Card className="mt-6">
-                <div className="p-4 bg-indigo-50 border-b border-indigo-100 rounded-t-lg">
-                    <h4 className="font-bold text-sm text-indigo-700 flex items-center gap-2">
-                        <BrainCircuit size={16}/> AI 綜合建議
-                    </h4>
-                </div>
-                <div className="p-4 text-sm text-slate-600 whitespace-pre-wrap leading-relaxed">
-                    {aiPlan}
-                </div>
-            </Card>
-        )}
         </div>
     );
 };

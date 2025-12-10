@@ -19,7 +19,7 @@ export function useAiTherapistSuggestion(patient: Patient | undefined, role: Rol
                 const result = await provideAiSuggestionsForTherapists({
                     patientName: patient.name,
                     vas: patient.lastVas,
-                    rpe: patient.lastRpe,
+                    rpe: patient.lastRpe || 0,
                     condition: patient.condition,
                     riskFactors: patient.risk,
                     currentPlan: 'Varies', // This is a mock value for the prototype
