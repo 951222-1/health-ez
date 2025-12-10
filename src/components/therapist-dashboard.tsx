@@ -2,17 +2,17 @@
 "use client";
 
 import React, { useState } from 'react';
-import { AlertTriangle, BrainCircuit, PenTool, UserCog, FileText, Send, Lock, TrendingUp, History, ClipboardList, ShieldAlert, Bell, ChevronLeft } from 'lucide-react';
+import { Activity, AlertTriangle, BrainCircuit, PenTool, UserCog, FileText, Send, Lock, TrendingUp, History, ClipboardList, ShieldAlert, Bell, ChevronLeft, Home, User, Users, ChevronRight, ArrowLeft, Zap } from 'lucide-react';
 import { PATIENTS, ROLES } from '@/lib/data';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { RadarChart, AiIntegratedPlanCard, InBodyCard } from '@/components/shared-components';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { useAiTherapistSuggestion } from '@/hooks/use-ai-therapist-suggestion';
 import { Skeleton } from './ui/skeleton';
-import type { Patient } from '@/lib/types';
+import type { Patient, Role } from '@/lib/types';
 import { InBodyDetailModal } from './in-body-detail-modal';
+import Image from 'next/image';
 
 
 const LoginHome = ({ onSelectType }: { onSelectType: (type: 'member' | 'pro') => void }) => (
@@ -25,7 +25,7 @@ const LoginHome = ({ onSelectType }: { onSelectType: (type: 'member' | 'pro') =>
         <p className="text-slate-400 text-sm font-medium tracking-[0.2em] uppercase">AI 智慧復健生態系</p>
       </div>
       <div className="w-full max-w-sm space-y-4">
-        <button onClick={() => onSelectType('member')} className="w-full py-5 bg-white text-slate-900 rounded-2xl font-bold text-lg shadow-xl hover:bg-slate-50 flex items-center justify-center gap-4 group">
+        <button disabled className="w-full py-5 bg-white text-slate-900 rounded-2xl font-bold text-lg shadow-xl hover:bg-slate-50 flex items-center justify-center gap-4 group opacity-50 cursor-not-allowed">
           <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-slate-200 transition"><User size={24} className="text-slate-700"/></div>
           <span>我是會員 (Member)</span>
         </button>
@@ -34,11 +34,11 @@ const LoginHome = ({ onSelectType }: { onSelectType: (type: 'member' | 'pro') =>
           <span>專業人員 (Pro)</span>
         </button>
       </div>
-      <div className="mt-16 text-xs text-slate-600 font-mono">Build v8.2 (Stable Pro)</div>
+      <div className="mt-16 text-xs text-slate-600 font-mono">Build v8.3 (Fixed Imports)</div>
     </div>
   );
   
-  const ProRoleSelection = ({ onSelectRole, onBack }: { onSelectRole: (role: string) => void, onBack: () => void }) => (
+const ProRoleSelection = ({ onSelectRole, onBack }: { onSelectRole: (role: string) => void, onBack: () => void }) => (
     <div className="flex flex-col h-full bg-slate-50 animate-fade-in">
       <div className="p-6">
         <button onClick={onBack} className="text-slate-400 hover:text-slate-600 flex items-center gap-2 text-sm font-bold transition">
@@ -67,7 +67,7 @@ const LoginHome = ({ onSelectType }: { onSelectType: (type: 'member' | 'pro') =>
     </div>
   );
 
-  const ProPatientSelection = ({ roleId, onSelectPatient, onBack }: { roleId: string, onSelectPatient: (id: number) => void, onBack: () => void }) => {
+const ProPatientSelection = ({ roleId, onSelectPatient, onBack }: { roleId: string, onSelectPatient: (id: number) => void, onBack: () => void }) => {
     const role = ROLES[roleId];
     if (!role) return <div>Role Error</div>;
     const Icon = role.icon;
@@ -266,4 +266,6 @@ export default function TherapistDashboard() {
         {view === 'pro_dashboard' && proRole && proPatientId && <Dashboard roleId={proRole} patientId={proPatientId} onBack={() => setView('pro_patient_select')} />}
     </div>
   );
-};
+}
+
+    

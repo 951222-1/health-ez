@@ -7,7 +7,7 @@ import TherapistDashboard from '@/components/therapist-dashboard';
 import { cn } from "@/lib/utils"
 
 export default function HealthEZ_Prototype() {
-  const [view, setView] = useState('app'); // 'app' or 'dashboard'
+  const [view, setView] = useState('dashboard'); // 'app' or 'dashboard'
 
   return (
     <div className="h-screen w-full bg-slate-200 flex flex-col items-center justify-center font-body">
@@ -47,7 +47,7 @@ export default function HealthEZ_Prototype() {
       </div>
       
       <div className="fixed bottom-4 text-xs text-slate-500 font-medium">
-        健康EZ UI Prototype v8.2 (Stable Pro)
+        健康EZ UI Prototype v8.3 (Fixed Imports)
       </div>
     </div>
   );

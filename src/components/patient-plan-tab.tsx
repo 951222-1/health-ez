@@ -1,9 +1,10 @@
+
 "use client";
 
 import React from 'react';
 import { BrainCircuit, ShieldAlert, Activity, Clock, User, PlayCircle, ChevronRight, Lock } from 'lucide-react';
 import Image from 'next/image';
-import { Card } from '@/components/shared-components';
+import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { Patient } from '@/lib/types';
 
