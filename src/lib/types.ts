@@ -1,6 +1,7 @@
+
 import type { LucideIcon } from 'lucide-react';
 
-export type PatientStatus = 'green' | 'red' | 'blue';
+export type PatientStatus = 'green' | 'red' | 'blue' | 'yellow';
 export type PatientType = 'rehab' | 'fitness';
 
 interface InBodyData {
@@ -40,7 +41,7 @@ export interface Patient {
   condition: string;
   risk: string;
   lastVas: number;
-  lastRpe?: number; // RPE is in the old patient home tab state, but not in new data
+  lastRpe?: number;
   status: PatientStatus;
   recoveryRate: number;
   injuredPart: string | null;

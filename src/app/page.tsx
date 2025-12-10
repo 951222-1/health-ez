@@ -47,7 +47,7 @@ export default function HealthEZ_Prototype() {
       </div>
       
       <div className="fixed bottom-4 text-xs text-slate-500 font-medium">
-        健康EZ UI Prototype v1.0
+        健康EZ UI Prototype v8.2 (Stable Pro)
       </div>
     </div>
   );

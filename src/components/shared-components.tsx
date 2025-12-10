@@ -1,11 +1,11 @@
+
 "use client";
 
 import React from 'react';
 import Image from 'next/image';
-import { BrainCircuit, Scale, ShieldAlert, Smartphone, Target, Clock, Activity, Quote } from 'lucide-react';
+import { BrainCircuit, Scale, ShieldAlert, Smartphone, Target, Clock, Sparkles } from 'lucide-react';
 import type { Patient } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
 
 export const Card = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
   <div className={`bg-white rounded-xl shadow-sm border border-slate-100 ${className}`}>
@@ -31,13 +31,13 @@ export const RadarChart = () => (
 );
 
 export const RecoveryChart = ({ rate }: { rate: number }) => (
-  <div className="w-full h-32 mt-4 relative bg-slate-50 rounded-lg p-2 overflow-hidden">
+    <div className="w-full h-32 mt-4 relative bg-slate-50 rounded-lg p-2 overflow-hidden">
     <svg viewBox="0 0 300 100" className="w-full h-full" preserveAspectRatio="none">
       <path d="M0,90 Q150,50 300,10" fill="none" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="5,5" vectorEffect="non-scaling-stroke" />
       <path d={`M0,90 Q${rate * 1.5},${90 - rate * 0.5} ${rate * 3},${90 - rate * 0.8}`} fill="none" stroke={rate > 50 ? "#10b981" : "#f59e0b"} strokeWidth="3" vectorEffect="non-scaling-stroke" />
       <circle cx={rate * 3} cy={90 - rate * 0.8} r="4" fill={rate > 50 ? "#10b981" : "#f59e0b"} vectorEffect="non-scaling-stroke" />
     </svg>
-    <div className={`absolute top-2 right-2 text-xs font-bold px-2 py-1 rounded ${rate > 50 ? 'text-emerald-600 bg-emerald-100' : 'text-amber-600 bg-amber-100'}`}>
+    <div className={`absolute top-2 right-2 text-xs font-bold px-2 py-1 rounded ${rate > 80 ? 'text-emerald-600 bg-emerald-100' : rate > 50 ? 'text-emerald-600 bg-emerald-100' : 'text-amber-600 bg-amber-100'}`}>
       {rate > 80 ? '狀態極佳' : rate > 50 ? '進度穩定' : '需持續努力'}
     </div>
   </div>
@@ -66,40 +66,40 @@ export const InBodyCard = ({ data, onClick }: { data: any, onClick: () => void }
 );
 
 export const AiIntegratedPlanCard = ({ patient }: { patient: Patient }) => (
-  <div className="bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-100 rounded-2xl p-5 relative overflow-hidden mb-6">
-    <div className="flex items-center gap-2 mb-4 relative z-10">
-       <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white shadow-md">
-          <BrainCircuit size={16} />
-       </div>
-       <div>
-          <h3 className="font-bold text-slate-800 text-sm">AI 整合運動計畫</h3>
-          <p className="text-[10px] text-slate-500">綜合 醫師 / 治療師 / 教練 數據統計</p>
-       </div>
+    <div className="bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-100 rounded-2xl p-5 relative overflow-hidden mb-6">
+      <div className="flex items-center gap-2 mb-4 relative z-10">
+         <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white shadow-md">
+            <BrainCircuit size={16} />
+         </div>
+         <div>
+            <h3 className="font-bold text-slate-800 text-sm">AI 整合運動計畫</h3>
+            <p className="text-[10px] text-slate-500">綜合 醫師 / 治療師 / 教練 數據統計</p>
+         </div>
+      </div>
+      <div className="grid grid-cols-2 gap-4 relative z-10">
+         <div className="bg-white/60 p-3 rounded-xl border border-white/50">
+            <div className="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1"><Target size={12} className="text-blue-500"/> 訓練重點</div>
+            <div className="text-sm font-bold text-slate-800">{patient.aiPlan.focus}</div>
+         </div>
+         <div className="bg-white/60 p-3 rounded-xl border border-white/50">
+            <div className="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1"><Clock size={12} className="text-orange-500"/> 頻率建議</div>
+            <div className="text-sm font-bold text-slate-800">{patient.aiPlan.frequency}</div>
+         </div>
+      </div>
+      <div className="mt-4 relative z-10">
+         <div className="text-xs text-slate-500 font-bold mb-2">關鍵動作 (AI 推薦)</div>
+         <div className="flex flex-wrap gap-2">
+            {patient.aiPlan.keyExercises.map((ex: string, i: number) => (
+               <span key={i} className="text-xs bg-white border border-indigo-100 text-indigo-700 px-3 py-1 rounded-full font-medium shadow-sm">{ex}</span>
+            ))}
+         </div>
+      </div>
+      <div className="mt-3 pt-3 border-t border-indigo-100 relative z-10">
+         <div className="flex items-start gap-2 text-xs text-red-600 bg-red-50 p-2 rounded-lg">
+            <ShieldAlert size={14} className="shrink-0 mt-0.5"/>
+            <span><span className="font-bold">安全護欄：</span> {patient.aiPlan.precautions}</span>
+         </div>
+      </div>
+      <Sparkles size={100} className="absolute -right-6 -top-6 text-indigo-200/40 rotate-12" />
     </div>
-    <div className="grid grid-cols-2 gap-4 relative z-10">
-       <div className="bg-white/60 p-3 rounded-xl border border-white/50">
-          <div className="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1"><Target size={12} className="text-blue-500"/> 訓練重點</div>
-          <div className="text-sm font-bold text-slate-800">{patient.aiPlan.focus}</div>
-       </div>
-       <div className="bg-white/60 p-3 rounded-xl border border-white/50">
-          <div className="text-xs text-slate-500 font-bold mb-1 flex items-center gap-1"><Clock size={12} className="text-orange-500"/> 頻率建議</div>
-          <div className="text-sm font-bold text-slate-800">{patient.aiPlan.frequency}</div>
-       </div>
-    </div>
-    <div className="mt-4 relative z-10">
-       <div className="text-xs text-slate-500 font-bold mb-2">關鍵動作 (AI 推薦)</div>
-       <div className="flex flex-wrap gap-2">
-          {patient.aiPlan.keyExercises.map((ex: string, i: number) => (
-             <span key={i} className="text-xs bg-white border border-indigo-100 text-indigo-700 px-3 py-1 rounded-full font-medium shadow-sm">{ex}</span>
-          ))}
-       </div>
-    </div>
-    <div className="mt-3 pt-3 border-t border-indigo-100 relative z-10">
-       <div className="flex items-start gap-2 text-xs text-red-600 bg-red-50 p-2 rounded-lg">
-          <ShieldAlert size={14} className="shrink-0 mt-0.5"/>
-          <span><span className="font-bold">注意事項：</span>{patient.aiPlan.precautions}</span>
-       </div>
-    </div>
-    <Quote size={100} className="absolute -right-5 -bottom-8 text-indigo-100/70 rotate-12" />
-  </div>
-);
+  );
