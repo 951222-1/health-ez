@@ -4,7 +4,6 @@
 import React from 'react';
 import { Home, ChevronRight } from 'lucide-react';
 import { ROLES } from '@/lib/data';
-import { useAuth } from '@/hooks/use-auth';
 
 interface ProRoleSelectionProps {
     onSelectRole: (roleId: string) => void;
@@ -12,16 +11,10 @@ interface ProRoleSelectionProps {
 }
 
 const ProRoleSelection = ({ onSelectRole, onBack }: ProRoleSelectionProps) => {
-    const { signOutUser } = useAuth();
-
-    const handleBack = async () => {
-        await signOutUser();
-        onBack();
-    }
     return (
         <div className="flex flex-col h-full bg-slate-50 animate-fade-in">
           <div className="p-6">
-            <button onClick={handleBack} className="text-slate-400 hover:text-slate-600 flex items-center gap-2 text-sm font-bold transition">
+            <button onClick={onBack} className="text-slate-400 hover:text-slate-600 flex items-center gap-2 text-sm font-bold transition">
                <div className="w-8 h-8 bg-white border border-slate-200 rounded-full flex items-center justify-center shadow-sm"><Home size={16} /></div>
                登出
             </button>

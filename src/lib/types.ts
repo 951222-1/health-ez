@@ -48,7 +48,7 @@ export interface Patient {
   history: PatientHistory[];
   inbody: InBodyData;
   aiSummary: string;
-aiRiskWarning: string;
+  aiRiskWarning: string;
   aiPlan: AIPlan;
   advice: Advice;
   trainingGoals?: string[];

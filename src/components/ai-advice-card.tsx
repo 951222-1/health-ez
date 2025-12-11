@@ -1,7 +1,7 @@
 
 "use client";
 
-import { ShieldAlert, Sparkles, Quote, Info, ChevronDown, ChevronUp, Stethoscope, Activity, Dumbbell } from 'lucide-react';
+import { ShieldAlert, Sparkles, Quote, ChevronDown, ChevronUp, Stethoscope, Activity, Dumbbell } from 'lucide-react';
 import React, { type FC, useState, useEffect } from 'react';
 import type { Patient } from '@/lib/types';
 

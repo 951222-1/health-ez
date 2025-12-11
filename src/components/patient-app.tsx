@@ -2,23 +2,15 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Home, CalendarDays, Settings, ShieldAlert, Camera, Key, Mail, LogOut, PenTool, ChevronRight } from 'lucide-react';
+import { Home, CalendarDays, Settings, Camera, Key, Mail, LogOut, PenTool, ChevronRight, ShieldAlert } from 'lucide-react';
 import PatientHomeTab from './patient-home-tab';
 import PatientPlanTab from './patient-plan-tab';
 import PatientCoursesTab from './patient-courses-tab';
 import { PATIENTS } from '@/lib/data';
 import { InBodyDetailModal } from './in-body-detail-modal';
 import type { Patient } from '@/lib/types';
-import { useAuth } from '@/hooks/use-auth';
 
 const PatientSettingsTab = ({ patient, onLogout }: { patient: Patient, onLogout: () => void }) => {
-    const { signOutUser } = useAuth();
-
-    const handleLogout = async () => {
-        await signOutUser();
-        onLogout();
-    }
-
     return (
         <div className="animate-fade-in p-6">
           <h2 className="text-2xl font-black text-slate-800 mb-6">設定</h2>
@@ -31,7 +23,7 @@ const PatientSettingsTab = ({ patient, onLogout }: { patient: Patient, onLogout:
              <div className="p-4 border-b border-slate-100 flex items-center gap-3 cursor-pointer hover:bg-slate-50"><div className="w-8 h-8 rounded-full bg-primary-foreground flex items-center justify-center text-primary"><Key size={16}/></div><div className="flex-1 text-sm font-bold text-slate-700">修改密碼</div><ChevronRight size={16} className="text-slate-300"/></div>
              <div className="p-4 border-b border-slate-100 flex items-center gap-3 cursor-pointer hover:bg-slate-50"><div className="w-8 h-8 rounded-full bg-primary-foreground flex items-center justify-center text-primary"><Mail size={16}/></div><div className="flex-1 text-sm font-bold text-slate-700">綁定信箱</div><ChevronRight size={16} className="text-slate-300"/></div>
           </div>
-          <button onClick={handleLogout} className="w-full py-4 bg-red-50 text-red-600 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-red-100 transition"><LogOut size={18}/> 登出帳號</button>
+          <button onClick={onLogout} className="w-full py-4 bg-red-50 text-red-600 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-red-100 transition"><LogOut size={18}/> 登出帳號</button>
         </div>
       );
 };

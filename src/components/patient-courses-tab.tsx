@@ -2,10 +2,8 @@
 "use client";
 
 import React from 'react';
-import { Card } from '@/components/shared-components';
 import { COURSES } from '@/lib/data';
-import { Clock, MapPin, User, CalendarDays } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { User, MapPin, CalendarDays } from 'lucide-react';
 
 export default function PatientCoursesTab() {
   return (

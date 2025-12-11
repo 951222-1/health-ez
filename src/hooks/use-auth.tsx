@@ -20,7 +20,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   useEffect(() => {
     if (!auth) {
-      // Simulate non-logged-in state if Firebase isn't configured
       setUser(null);
       setLoading(false);
       console.warn("Firebase Auth not initialized. Running in simulated auth mode.");
@@ -32,7 +31,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setLoading(false);
     });
 
-    // Cleanup subscription on unmount
     return () => unsubscribe();
   }, []);
   
@@ -41,7 +39,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (auth) {
         await firebaseSignOut();
       }
-      // This will trigger the onAuthStateChanged listener to set user to null
       setUser(null); 
     } catch(error) {
       console.error("Error signing out: ", error);
@@ -60,14 +57,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    if (process.env.NODE_ENV === 'development') {
-      console.warn("useAuth is used outside of AuthProvider, returning a mock value for development.");
-      return {
-        user: null,
-        loading: false,
-        signOutUser: async () => { console.log("Simulated sign out"); }
-      };
-    }
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;

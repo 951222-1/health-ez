@@ -2,17 +2,14 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Activity, AlertTriangle, BrainCircuit, PenTool, UserCog, FileText, Send, Lock, TrendingUp, History, ClipboardList, ShieldAlert, Bell, ChevronLeft, Home, User, Users, ChevronRight, ArrowLeft, Zap } from 'lucide-react';
+import { Activity, AlertTriangle, BrainCircuit, PenTool, FileText, Send, Lock, TrendingUp, History, ClipboardList, ShieldAlert, Bell, ChevronLeft } from 'lucide-react';
 import { PATIENTS, ROLES } from '@/lib/data';
-import { Card } from '@/components/ui/card';
-import { RadarChart, AiIntegratedPlanCard, InBodyCard } from '@/components/shared-components';
+import { Card, AiIntegratedPlanCard, InBodyCard, RadarChart } from '@/components/shared-components';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Skeleton } from './ui/skeleton';
-import type { Patient, Role } from '@/lib/types';
+import type { Patient } from '@/lib/types';
 import { InBodyDetailModal } from './in-body-detail-modal';
-import Image from 'next/image';
 
 const TherapistDashboard = ({ roleId, patientId, onBack }: { roleId: string, patientId: number, onBack: () => void }) => {
     const patient = PATIENTS.find(p => p.id === patientId);
@@ -28,7 +25,6 @@ const TherapistDashboard = ({ roleId, patientId, onBack }: { roleId: string, pat
   
     return (
       <div className="flex flex-col h-full bg-slate-100 text-slate-800 font-body animate-fade-in relative">
-        {/* Top Bar */}
         <div className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shadow-sm z-10 shrink-0">
           <div className="flex items-center gap-4">
             <button onClick={onBack} className="text-slate-400 hover:text-slate-600 flex items-center gap-1 text-sm font-bold"><ChevronLeft size={20}/> 返回列表</button>
@@ -63,7 +59,6 @@ const TherapistDashboard = ({ roleId, patientId, onBack }: { roleId: string, pat
   
         <div className="flex-1 overflow-y-auto p-6">
           <div className="grid grid-cols-12 gap-6 max-w-7xl mx-auto">
-            {/* Left Column */}
             <div className="col-span-12 lg:col-span-8 space-y-6">
               <AiIntegratedPlanCard patient={patient} />
               <Card className="min-h-[250px]">
@@ -84,7 +79,6 @@ const TherapistDashboard = ({ roleId, patientId, onBack }: { roleId: string, pat
                 </table>
               </Card>
               
-              {/* Role Specific Areas */}
               <div className="animate-fade-in-up animation-delay-100">
                 {roleId === 'doctor' && (
                   <div className="grid grid-cols-2 gap-4">
@@ -124,7 +118,6 @@ const TherapistDashboard = ({ roleId, patientId, onBack }: { roleId: string, pat
               </div>
             </div>
   
-            {/* Right Column */}
             <div className="col-span-12 lg:col-span-4 space-y-6">
               <InBodyCard data={patient.inbody} onClick={() => setShowInBody(true)} />
               {patient.type !== 'fitness' && (

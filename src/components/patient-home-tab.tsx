@@ -2,7 +2,7 @@
 "use client";
 
 import React from 'react';
-import { User, CheckCircle, Activity, Send, Bell } from 'lucide-react';
+import { CheckCircle, Activity, Send, Bell } from 'lucide-react';
 import { Card, RecoveryChart, InBodyCard, AiIntegratedPlanCard } from '@/components/shared-components';
 import { AiAdviceCard } from '@/components/ai-advice-card';
 import { Button } from './ui/button';

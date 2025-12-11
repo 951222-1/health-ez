@@ -2,10 +2,8 @@
 "use client";
 
 import React from 'react';
-import Image from 'next/image';
 import { BrainCircuit, Scale, ShieldAlert, Smartphone, Target, Clock, Sparkles } from 'lucide-react';
 import type { Patient } from '@/lib/types';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const Card = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
   <div className={`bg-white rounded-xl shadow-sm border border-slate-100 ${className}`}>
