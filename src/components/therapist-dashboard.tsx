@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -13,107 +12,6 @@ import { Skeleton } from './ui/skeleton';
 import type { Patient, Role } from '@/lib/types';
 import { InBodyDetailModal } from './in-body-detail-modal';
 import Image from 'next/image';
-
-
-const LoginHome = ({ onSelectType }: { onSelectType: (type: 'member' | 'pro') => void }) => (
-    <div className="flex flex-col items-center justify-center h-full p-8 bg-gradient-to-br from-slate-900 to-slate-800 text-white animate-fade-in">
-      <div className="mb-12 text-center">
-        <div className="w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-blue-500/30">
-          <Activity size={40} className="text-white" />
-        </div>
-        <h1 className="text-5xl font-black tracking-tight italic mb-2">健康EZ</h1>
-        <p className="text-slate-400 text-sm font-medium tracking-[0.2em] uppercase">AI 智慧復健生態系</p>
-      </div>
-      <div className="w-full max-w-sm space-y-4">
-        <button disabled className="w-full py-5 bg-white text-slate-900 rounded-2xl font-bold text-lg shadow-xl hover:bg-slate-50 flex items-center justify-center gap-4 group opacity-50 cursor-not-allowed">
-          <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center group-hover:bg-slate-200 transition"><User size={24} className="text-slate-700"/></div>
-          <span>我是會員 (Member)</span>
-        </button>
-        <button onClick={() => onSelectType('pro')} className="w-full py-5 bg-slate-700/50 text-white rounded-2xl font-bold text-lg border border-slate-600 hover:bg-slate-700 transition flex items-center justify-center gap-4 group">
-          <div className="w-10 h-10 rounded-full bg-slate-600 flex items-center justify-center group-hover:bg-slate-500 transition"><Users size={24} className="text-white"/></div>
-          <span>專業人員 (Pro)</span>
-        </button>
-      </div>
-      <div className="mt-16 text-xs text-slate-600 font-mono">Build v8.3 (Fixed Imports)</div>
-    </div>
-  );
-  
-const ProRoleSelection = ({ onSelectRole, onBack }: { onSelectRole: (role: string) => void, onBack: () => void }) => (
-    <div className="flex flex-col h-full bg-slate-50 animate-fade-in">
-      <div className="p-6">
-        <button onClick={onBack} className="text-slate-400 hover:text-slate-600 flex items-center gap-2 text-sm font-bold transition">
-           <div className="w-8 h-8 bg-white border border-slate-200 rounded-full flex items-center justify-center shadow-sm"><Home size={16} /></div>
-           返回首頁
-        </button>
-      </div>
-      <div className="flex-1 flex flex-col items-center justify-center p-6 -mt-10">
-        <h2 className="text-2xl font-black text-slate-800 mb-2 text-center">請選擇您的專業身分</h2>
-        <div className="grid gap-4 w-full max-w-md">
-          {Object.values(ROLES).map((role) => {
-            const Icon = role.icon;
-            return (
-              <button key={role.id} onClick={() => onSelectRole(role.id)} className="relative bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition text-left group overflow-hidden">
-                <div className={`absolute top-0 right-0 w-24 h-24 -mr-6 -mt-6 rounded-full opacity-10 transition group-hover:scale-110`} style={{ backgroundColor: role.hex }}></div>
-                <div className="flex items-center gap-4 relative z-10">
-                  <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-white shadow-md`} style={{ backgroundColor: role.hex }}><Icon size={28} /></div>
-                  <div><h3 className="font-bold text-lg text-slate-800">{role.name}</h3><p className="text-xs text-slate-500 mt-1">{role.desc}</p></div>
-                  <ChevronRight size={20} className="ml-auto text-slate-300 group-hover:text-blue-500" />
-                </div>
-              </button>
-            )
-          })}
-        </div>
-      </div>
-    </div>
-  );
-
-const ProPatientSelection = ({ roleId, onSelectPatient, onBack }: { roleId: string, onSelectPatient: (id: number) => void, onBack: () => void }) => {
-    const role = ROLES[roleId];
-    if (!role) return <div>Role Error</div>;
-    const Icon = role.icon;
-    const highRiskPatients = PATIENTS.filter(p => p.lastVas > 5);
-  
-    return (
-      <div className="flex flex-col h-full bg-slate-50 animate-fade-in">
-        <div className="bg-white p-6 pb-4 shadow-sm border-b border-slate-100 z-10">
-          <button onClick={onBack} className="text-slate-400 hover:text-slate-600 flex items-center gap-1 text-sm font-bold mb-4"><ArrowLeft size={18}/> 更換身分</button>
-          <div className="flex items-center justify-between">
-            <div><h2 className="text-2xl font-black text-slate-800">個案列表</h2><p className="text-slate-500 text-sm">請選擇您要進行評估或訓練的對象</p></div>
-            <div className="flex flex-col items-end">
-               <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white shadow-md mb-1`} style={{ backgroundColor: role.hex }}><Icon size={20} /></div>
-               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{role.name}</span>
-            </div>
-          </div>
-        </div>
-        {highRiskPatients.length > 0 && (
-          <div className="px-6 pt-4 animate-fade-in">
-             <div className="bg-red-50 border border-red-100 p-3 rounded-xl flex items-center gap-3 shadow-sm">
-                <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-red-600 shrink-0"><Bell size={16} className="animate-pulse" /></div>
-                <div className="flex-1"><div className="text-xs font-bold text-red-700">緊急風險通知</div><div className="text-xs text-red-600">偵測到 {highRiskPatients.length} 位個案疼痛指數異常 (VAS {'>'} 5)。</div></div>
-             </div>
-          </div>
-        )}
-        <div className="flex-1 overflow-y-auto p-6 space-y-3">
-          {PATIENTS.map(p => (
-            <button key={p.id} onClick={() => onSelectPatient(p.id)} className={`w-full bg-white p-4 rounded-xl border shadow-sm flex items-center gap-4 hover:shadow-md transition group ${p.lastVas > 5 ? 'border-red-300 ring-1 ring-red-200' : 'border-slate-200 hover:border-blue-400 hover:ring-1 hover:ring-blue-400'}`}>
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg text-white shadow-sm ${p.status === 'red' ? 'bg-red-500' : p.status === 'yellow' ? 'bg-amber-500' : p.status === 'blue' ? 'bg-blue-600' : 'bg-green-500'}`}>{p.name[0]}</div>
-              <div className="text-left flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-bold text-lg text-slate-800">{p.name}</span>
-                  {p.status === 'red' && <span className="bg-red-100 text-red-600 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><AlertTriangle size={10}/> 風險</span>}
-                  {p.status === 'blue' && <span className="bg-blue-100 text-blue-600 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1"><Zap size={10}/> 訓練</span>}
-                </div>
-                <div className="text-xs text-slate-500 truncate">{p.condition}</div>
-              </div>
-              <div className="text-right hidden sm:block"><div className="text-xs text-slate-400 font-bold mb-1">{p.type === 'fitness' ? '體能分數' : '恢復進度'}</div><div className="text-lg font-bold text-blue-600">{p.recoveryRate}{p.type === 'fitness' ? '' : '%'}</div></div>
-              <ChevronRight size={20} className="text-slate-300 group-hover:text-blue-500 ml-2" />
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  };
-  
 
 const Dashboard = ({ roleId, patientId, onBack }: { roleId: string, patientId: number, onBack: () => void }) => {
     const patient = PATIENTS.find(p => p.id === patientId);
@@ -249,23 +147,4 @@ const Dashboard = ({ roleId, patientId, onBack }: { roleId: string, patientId: n
     );
 };
 
-export default function TherapistDashboard() {
-  const [view, setView] = useState('login'); 
-  const [proRole, setProRole] = useState<string | null>(null);
-  const [proPatientId, setProPatientId] = useState<number | null>(null);
-
-  const goHome = () => { setView('login'); setProRole(null); setProPatientId(null); };
-  const handleProRoleSelect = (roleId: string) => { setProRole(roleId); setView('pro_patient_select'); };
-  const handleProPatientSelect = (patientId: number) => { setProPatientId(patientId); setView('pro_dashboard'); };
-
-  return (
-    <div className="h-full w-full">
-        {view === 'login' && <LoginHome onSelectType={(type) => { if (type === 'pro') setView('pro_role_select'); else alert('Patient app view is separate'); }} />}
-        {view === 'pro_role_select' && <ProRoleSelection onSelectRole={handleProRoleSelect} onBack={goHome} />}
-        {view === 'pro_patient_select' && proRole && <ProPatientSelection roleId={proRole} onSelectPatient={handleProPatientSelect} onBack={() => setView('pro_role_select')} />}
-        {view === 'pro_dashboard' && proRole && proPatientId && <Dashboard roleId={proRole} patientId={proPatientId} onBack={() => setView('pro_patient_select')} />}
-    </div>
-  );
-}
-
-    
+export default TherapistDashboard;

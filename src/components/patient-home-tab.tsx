@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -28,7 +27,7 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ patient, vas, setVas, r
     return (
         <div className="p-6 space-y-6 pb-24 animate-fade-in">
             <div className="bg-white p-6 shadow-sm rounded-3xl relative overflow-hidden">
-                <div className="absolute right-0 top-0 w-32 h-32 bg-blue-50 rounded-full -mr-10 -mt-10 opacity-50"></div>
+                <div className="absolute right-0 top-0 w-32 h-32 bg-primary-foreground/10 rounded-full -mr-10 -mt-10 opacity-50"></div>
                 <div className="relative z-10">
                     <div className="flex justify-between items-start mb-4">
                         <div>
@@ -57,7 +56,7 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ patient, vas, setVas, r
                     <div className="border-t border-slate-100 pt-4">
                         <div className="flex justify-between items-end mb-1">
                             <span className="text-sm font-bold text-slate-600">{isFitness ? '體能綜合評分' : '康復進度預測'}</span>
-                            <span className="text-xl font-bold text-blue-600">{patient.recoveryRate}{isFitness ? '' : '%'}</span>
+                            <span className="text-xl font-bold text-primary">{patient.recoveryRate}{isFitness ? '' : '%'}</span>
                         </div>
                         <RecoveryChart rate={patient.recoveryRate} />
                     </div>
@@ -69,7 +68,7 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ patient, vas, setVas, r
                     <h4 className="text-xs font-bold text-slate-400 mb-2 uppercase">最新通知</h4>
                     <ul className="space-y-3">
                         <li className="flex gap-2 text-xs text-slate-700 items-start">
-                            <div className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></div>
+                            <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></div>
                             InBody 數據已自動同步
                         </li>
                     </ul>
@@ -79,20 +78,15 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ patient, vas, setVas, r
             <div className="grid grid-cols-1 gap-4 mb-6"><InBodyCard data={patient.inbody} onClick={() => setShowInBody(true)} /></div>
 
             <div className="animate-fade-in-up animation-delay-100">
-                {submitted ? (
-                     <AiIntegratedPlanCard patient={patient} />
-                ) : (
-                    !isFitness && <AiAdviceCard isHighRisk={vas > 5} />
-                )}
+                {!isFitness && <AiAdviceCard patient={patient} vas={vas} />}
             </div>
             
-            {isFitness && <AiIntegratedPlanCard patient={patient} />}
-
+            <AiIntegratedPlanCard patient={patient} />
 
             {!isFitness && !submitted ? (
                 <div className="animate-fade-in-up animation-delay-200">
                     <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
-                        <Activity size={20} className="text-blue-500" />
+                        <Activity size={20} className="text-primary" />
                         每日極簡打卡
                     </h3>
                     
@@ -100,7 +94,7 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ patient, vas, setVas, r
                         <Card className="p-5 relative overflow-hidden">
                             <div className="flex justify-between mb-4">
                                 <label className="font-bold text-slate-700">疼痛指數 (VAS)</label>
-                                <span className={`text-xl font-bold ${vas > 5 ? 'text-red-500' : 'text-blue-600'}`}>{vas}</span>
+                                <span className={`text-xl font-bold ${vas > 5 ? 'text-red-500' : 'text-primary'}`}>{vas}</span>
                             </div>
                             <input 
                                 type="range" 
@@ -108,7 +102,7 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ patient, vas, setVas, r
                                 max="10" 
                                 value={vas} 
                                 onChange={(e) => setVas(Number(e.target.value))}
-                                className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                                className="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
                             />
                             <div className="flex justify-between text-xs text-slate-400 mt-2">
                                 <span>不痛</span>
@@ -119,7 +113,7 @@ const PatientHomeTab: React.FC<PatientHomeTabProps> = ({ patient, vas, setVas, r
                         <Button 
                             onClick={handleSubmit}
                             disabled={isLocked}
-                            className="w-full py-4 h-auto rounded-xl text-lg font-bold shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2 disabled:bg-slate-300 disabled:text-slate-500 disabled:shadow-none bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:shadow-blue-200 hover:from-blue-600 hover:to-blue-500"
+                            className="w-full py-4 h-auto rounded-xl text-lg font-bold shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2"
                         >
                             {isLocked ? '風險鎖定中' : '提交並生成今日課表'}
                             {!isLocked && <Send size={20} />}
