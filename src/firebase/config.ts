@@ -1,3 +1,4 @@
+
 // In a real-world scenario, you would not hardcode this, but rather use environment variables.
 // For this prototype, we'll keep it simple.
 // The __firebase_config variable is injected by the platform.

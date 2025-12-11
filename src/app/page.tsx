@@ -108,7 +108,7 @@ export default function HealthEZ_Prototype() {
       <div className="w-full h-full sm:h-[90vh] sm:w-[95vw] max-w-[1400px] bg-white sm:rounded-2xl shadow-2xl overflow-hidden relative">
         {renderContent()}
       </div>
-      <div className="fixed bottom-4 text-xs text-slate-500 font-medium">健康EZ UI Prototype v9.1 (Firebase Auth)</div>
+      <div className="fixed bottom-4 text-xs text-slate-500 font-medium">健康EZ UI Prototype v10.0 (Refactored)</div>
     </div>
   );
 }

@@ -14,7 +14,7 @@ import type { Patient, Role } from '@/lib/types';
 import { InBodyDetailModal } from './in-body-detail-modal';
 import Image from 'next/image';
 
-const Dashboard = ({ roleId, patientId, onBack }: { roleId: string, patientId: number, onBack: () => void }) => {
+const TherapistDashboard = ({ roleId, patientId, onBack }: { roleId: string, patientId: number, onBack: () => void }) => {
     const patient = PATIENTS.find(p => p.id === patientId);
     const currentRole = ROLES[roleId];
     
