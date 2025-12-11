@@ -1,3 +1,4 @@
+
 import { Activity, Dumbbell, Stethoscope } from 'lucide-react';
 import type { Patient, Role, Course } from './types';
 

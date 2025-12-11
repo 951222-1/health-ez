@@ -19,6 +19,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!auth) {
+      // Simulate non-logged-in state if Firebase isn't configured
       setUser(null);
       setLoading(false);
       console.warn("Firebase Auth not initialized. Running in simulated auth mode.");
@@ -30,6 +31,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(false);
     });
 
+    // Cleanup subscription on unmount
     return () => unsubscribe();
   }, []);
   
@@ -38,7 +40,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (auth) {
         await firebaseSignOut();
       }
-      setUser(null);
+      // This will trigger the onAuthStateChanged listener to set user to null
+      setUser(null); 
     } catch(error) {
       console.error("Error signing out: ", error);
     }
