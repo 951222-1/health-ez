@@ -18,7 +18,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // If auth is not initialized (local dev without config), enter a simulated logged-out state.
     if (!auth) {
       setUser(null);
       setLoading(false);
@@ -39,7 +38,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (auth) {
         await firebaseSignOut();
       }
-      setUser(null); // Explicitly set user to null on sign out
+      setUser(null);
     } catch(error) {
       console.error("Error signing out: ", error);
     }
@@ -57,8 +56,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    // This provides a fallback for local development without a Firebase config.
-    // It prevents the app from crashing.
     if (process.env.NODE_ENV === 'development') {
       console.warn("useAuth is used outside of AuthProvider, returning a mock value for development.");
       return {
