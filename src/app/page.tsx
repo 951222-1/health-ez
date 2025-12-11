@@ -13,14 +13,15 @@ import ProPatientSelection from '@/components/pro-patient-selection';
 import TherapistDashboard from '@/components/therapist-dashboard';
 
 export default function HealthEZ_Prototype() {
-  const { user, loading } = useAuth();
+  const { user, loading, signOutUser } = useAuth();
   const [view, setView] = useState('login'); 
   const [currentMemberId, setCurrentMemberId] = useState<number | null>(null);
   const [proRole, setProRole] = useState<string | null>(null);
   const [proPatientId, setProPatientId] = useState<number | null>(null);
   const [selectedUserType, setSelectedUserType] = useState<'member' | 'pro' | null>(null);
 
-  const resetState = () => {
+  const resetState = async () => {
+    await signOutUser();
     setView('login');
     setCurrentMemberId(null);
     setProRole(null);
@@ -81,19 +82,25 @@ export default function HealthEZ_Prototype() {
         if (proRole) {
           return <ProPatientSelection roleId={proRole} onSelectPatient={handleProPatientSelect} onBack={() => setView('pro_role_select')} />;
         }
-        break;
+        // Fallback if proRole is not set
+        return <ProRoleSelection onSelectRole={handleProRoleSelect} onBack={resetState} />;
+
       case 'pro_dashboard':
         if (proRole && proPatientId) {
           return <TherapistDashboard roleId={proRole} patientId={proPatientId} onBack={() => setView('pro_patient_select')} />;
         }
-        break;
+        // Fallback if proRole or proPatientId is not set
+        return <ProPatientSelection roleId={proRole!} onSelectPatient={handleProPatientSelect} onBack={() => setView('pro_role_select')} />;
       default:
         // If user is logged in but no clear view state, default to role selection
-        setView(selectedUserType === 'member' ? 'member_select' : 'pro_role_select')
+         if (selectedUserType) {
+            setView(selectedUserType === 'member' ? 'member_select' : 'pro_role_select');
+         } else if (view !== 'login') {
+            // A catch-all to prevent getting stuck if logged in but view is weird
+            setView('login');
+         }
         return null;
     }
-    // Fallback to home if state is inconsistent
-    return <LoginHome onSelectType={(type) => setSelectedUserType(type)} />;
   };
 
   return (
@@ -101,7 +108,7 @@ export default function HealthEZ_Prototype() {
       <div className="w-full h-full sm:h-[90vh] sm:w-[95vw] max-w-[1400px] bg-white sm:rounded-2xl shadow-2xl overflow-hidden relative">
         {renderContent()}
       </div>
-      <div className="fixed bottom-4 text-xs text-slate-500 font-medium">健康EZ UI Prototype v9.0 (Firebase Auth)</div>
+      <div className="fixed bottom-4 text-xs text-slate-500 font-medium">健康EZ UI Prototype v9.1 (Firebase Auth)</div>
     </div>
   );
 }

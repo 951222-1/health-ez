@@ -1,9 +1,9 @@
-
 "use client";
 
 import React, { useState, useEffect, useContext, createContext, ReactNode } from 'react';
-import { onAuthStateChanged, User as FirebaseUser, signOut } from 'firebase/auth';
-import { auth } from '@/firebase';
+import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
+import { auth } from '@/firebase'; 
+import { signOut as firebaseSignOut } from '@/firebase/auth';
 
 interface AuthContextType {
   user: FirebaseUser | null;
@@ -18,16 +18,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // If auth is not initialized (local dev without config), enter a simulated logged-out state.
+    if (!auth) {
+      setUser(null);
+      setLoading(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setLoading(false);
     });
+
     return () => unsubscribe();
   }, []);
   
   const signOutUser = async () => {
     try {
-      await signOut(auth);
+      if (auth) {
+        await firebaseSignOut();
+      }
+      setUser(null); // Explicitly set user to null on sign out
     } catch(error) {
       console.error("Error signing out: ", error);
     }

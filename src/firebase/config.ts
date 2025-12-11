@@ -5,12 +5,20 @@ const firebaseConfigStr = typeof (global as any).__firebase_config !== 'undefine
     ? (global as any).__firebase_config 
     : process.env.NEXT_PUBLIC_FIREBASE_CONFIG;
 
-if (!firebaseConfigStr) {
-    console.warn(`
-      Firebase config not found. 
-      This is expected in local development if you haven't set up your own Firebase project.
-      The app will use mock data. In production, this needs to be set.
-    `);
+let firebaseConfig = {};
+
+try {
+    if (firebaseConfigStr) {
+        firebaseConfig = JSON.parse(firebaseConfigStr);
+    } else {
+        console.warn(`
+          Firebase config not found. 
+          This is expected in local development if you haven't set up your own Firebase project.
+          The app will use a simulated auth mode.
+        `);
+    }
+} catch (e) {
+    console.error("Failed to parse Firebase config:", e);
 }
 
-export const firebaseConfig = firebaseConfigStr ? JSON.parse(firebaseConfigStr) : {};
+export { firebaseConfig };

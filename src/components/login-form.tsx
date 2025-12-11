@@ -24,7 +24,8 @@ const LoginForm = ({ userType, onBack, onSuccess }: LoginFormProps) => {
       await signInByEmail(email, password);
       onSuccess();
     } catch (err: any) {
-      setError('登入失敗：請檢查帳號密碼。');
+      console.error(err);
+      setError('登入失敗：請檢查帳號密碼，或確認 Firebase 設定。');
     } finally {
         setLoading(false);
     }
