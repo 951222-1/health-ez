@@ -129,7 +129,7 @@ const TherapistDashboard = ({ roleId, patientId, onBack }: { roleId: string, pat
               <InBodyCard data={patient.inbody} onClick={() => setShowInBody(true)} />
               {patient.type !== 'fitness' && (
                 <Card className="p-5">
-                  <div className="flex items-center justify-between mb-2"><h3 className="font-bold text-slate-700 text-sm">禁忌症雷達</h3><span className="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded font-bold">{patient.risk}</span></div>
+                  <div className="flex items-center justify-between mb-2"><h3 className="font-bold text-slate-700 text-sm">禁忌症雷達</h3><span className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded font-bold">{patient.risk}</span></div>
                   <div className="bg-slate-50/50 rounded-xl p-2 mb-4 border border-slate-100"><RadarChart /></div>
                 </Card>
               )}
